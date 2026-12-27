@@ -1,0 +1,34 @@
+# King Collection — Cloudflare Workers deployment (king-collection.<domain>.workers.dev + custom domain)
+# SPA fallback: unknown paths serve index.html (blank screen fix on direct nav / custom domain)
+name = "king-collection"
+main = "worker.js"
+compatibility_date = "2026-12-24"
+
+# Static PWA assets. ASSETS binding worker se static files serve karne ke liye (Chunk 9).
+[assets]
+directory = "."
+not_found_handling = "single-page-application"
+binding = "ASSETS"
+
+# Chunk 9: Worker cron — roz 04:00 UTC (09:30 IST) par monthly friendly-message cycle check.
+# Aaj IST me configured monthly day (MONTHLY_DAYS) ho to worker cycle record karta hai
+# aur (optional) MONTHLY_WEBHOOK_URL ko ek hi baar notify karta hai — duplicate nahi.
+[triggers]
+crons = ["0 4 * * *"]
+
+[vars]
+MONTHLY_DAYS = "10,25"
+
+# Optional (recommended): KV namespace for sent-message dedupe + tracking.
+#   wrangler kv namespace create KC_KV
+#   -> output id yahan daalo aur neeche ki lines uncomment karo
+# [[kv_namespaces]]
+# binding = "KC_KV"
+# id = "<your-kv-namespace-id>"
+
+# Optional: outbound cycle webhook + manual /api/monthly/cron protection
+#   wrangler secret put CRON_SECRET
+# MONTHLY_WEBHOOK_URL = "https://example.com/hooks/king-collection"
+
+# Custom domain (DNS यहाँ configure करो): किसी भी workers.dev domain को CNAME से जोड़ो
+# e.g. king-collection.kingcollectionkila.workers.dev -> king-collection.<account>.workers.dev

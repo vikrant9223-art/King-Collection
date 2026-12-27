@@ -1,0 +1,52 @@
+{
+  "name": "King Collection",
+  "short_name": "King Collection",
+  "description": "King Collection billing app — offline-first with cloud sync",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fdf6ec",
+  "theme_color": "#b45309",
+  "lang": "hi",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Order",
+      "short_name": "Order",
+      "url": "./order",
+      "start_url": "./"
+    },
+    {
+      "name": "Worker",
+      "short_name": "Worker",
+      "url": "./worker",
+      "start_url": "./worker"
+    },
+    {
+      "name": "Admin",
+      "short_name": "Admin",
+      "url": "./admin",
+      "start_url": "./admin"
+    }
+  ]
+}
